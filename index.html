@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#141312;
+    --ink-soft:#1c1a19;
+    --paper:#f2eee7;
+    --paper-dim:#c9c2b6;
+    --safelight:#b3312c;
+    --brass:#a9835a;
+    --line: rgba(242,238,231,0.14);
+  }
+
+  ::selection{ background: var(--safelight); color: var(--paper); }
+
+  body{
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  h1,h2,h3,h4, .display-font{ font-family: 'Bodoni Moda', serif; }
+  .mono{ font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+  .eyebrow-label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  a{ color: inherit; }
+
+  /* ================= NAVBAR (CSS-only collapse) ================= */
+  .nav-toggle-checkbox{ position:absolute; opacity:0; pointer-events:none; }
+
+  .site-navbar{
+    background: rgba(20,19,18,0.95);
+    border-bottom: 1px solid var(--line);
+    position: fixed; top:0; left:0; right:0; z-index: 1030;
+    padding: 1rem 0;
+  }
+  .site-navbar .navbar-brand{
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+  }
+  .site-navbar .navbar-brand span{ color: var(--safelight); }
+
+  .navbar-toggler-label{
+    display: none;
+    border: 1px solid var(--line);
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    color: var(--paper);
+  }
+
+  .mainNavLinks{ display: none; width: 100%; }
+  .nav-toggle-checkbox:checked ~ .nav-container .mainNavLinks{ display: block; }
+
+  .mainNavLinks ul{
+    list-style: none; margin: 1rem 0 0; padding: 0;
+  }
+  .mainNavLinks li{ border-top: 1px solid var(--line); }
+  .mainNavLinks .nav-link{
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    padding: 0.9rem 0;
+    text-decoration: none;
+  }
+  .mainNavLinks .nav-link:hover, .mainNavLinks .nav-link.active{ color: var(--safelight); }
+
+  @media (min-width: 992px){
+    .navbar-toggler-label{ display: none !important; }
+    .mainNavLinks{ display: block !important; width: auto; }
+    .mainNavLinks ul{
+      display: flex; align-items: center; gap: 0.25rem; margin: 0;
+    }
+    .mainNavLinks li{ border-top: none; }
+    .mainNavLinks .nav-link{ padding: 0.5rem 1rem; }
+  }
+  @media (max-width: 991.98px){
+    .navbar-toggler-label{ display: inline-flex; align-items:center; justify-content:center; }
+  }
+
+  /* ================= HERO ================= */
+  .hero-section{
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(180deg, rgba(20,19,18,0.35) 0%, rgba(20,19,18,0.55) 55%, rgba(20,19,18,0.96) 100%),
+                url('https://picsum.photos/id/1039/1800/1200') center/cover no-repeat;
+  }
+  .hero-section .corner-accent{ position:absolute; width:26px; height:26px; border-color: var(--paper-dim); opacity:0.6; }
+  .tc{ top:24px; left:24px; border-top:1px solid; border-left:1px solid; }
+  .tr{ top:24px; right:24px; border-top:1px solid; border-right:1px solid; }
+  .bl{ bottom:24px; left:24px; border-bottom:1px solid; border-left:1px solid; }
+  .br{ bottom:24px; right:24px; border-bottom:1px solid; border-right:1px solid; }
+
+  .hero-section h1{
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    line-height: 0.92;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .hero-section .tagline{ max-width: 34ch; font-weight: 300; color: var(--paper-dim); font-size: 1.05rem; }
+
+  /* ================= SECTIONS ================= */
+  section{ padding: 6.5rem 0; }
+  .bordered-section{ border-top: 1px solid var(--line); }
+  .heading-large{ font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; }
+
+  .btn-primary-custom{
+    background: var(--safelight); border: 1px solid var(--safelight); color: var(--paper);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.7rem 1.6rem; border-radius: 0;
+  }
+  .btn-primary-custom:hover{ background: transparent; color: var(--paper); }
+
+  .btn-outline-custom{
+    border: 1px solid var(--paper-dim); color: var(--paper);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border-radius: 0; background: transparent; text-decoration:none;
+    display:inline-block;
+  }
+  .btn-outline-custom:hover{ background: var(--paper); color: var(--ink); }
+
+  /* ================= STATS ================= */
+  .stat-number{ font-family: 'Bodoni Moda', serif; font-size: 3rem; color: var(--safelight); }
+  .stat-caption{ font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper-dim); }
+
+  /* ================= CATEGORY LINKS (Radio filter) ================= */
+  .filter-radio { position: absolute; opacity: 0; pointer-events: none; }
+  .filter-radio:checked ~ .gallery-container .gallery-item { display: none; }
+  #filter-all:checked ~ .gallery-container .gallery-item { display: block; }
+  #filter-landscape:checked ~ .gallery-container .gallery-item[data-cat="landscape"] { display: block; }
+  #filter-street:checked ~ .gallery-container .gallery-item[data-cat="street"] { display: block; }
+  #filter-doc:checked ~ .gallery-container .gallery-item[data-cat="documentary"] { display: block; }
+  #filter-arch:checked ~ .gallery-container .gallery-item[data-cat="architecture"] { display: block; }
+  #filter-night:checked ~ .gallery-container .gallery-item[data-cat="night"] { display: block; }
+  /* Also support extra categories you used: animal, scenery, waves */
+  #filter-animal:checked ~ .gallery-container .gallery-item[data-cat="animal"] { display: block; }
+  #filter-scenery:checked ~ .gallery-container .gallery-item[data-cat="scenery"] { display: block; }
+  #filter-waves:checked ~ .gallery-container .gallery-item[data-cat="waves"] { display: block; }
+
+  .filter-button{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--paper-dim);
+    padding: 0.55rem 1.1rem;
+    border-radius: 0;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .filter-button:hover{ background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .filter-radio:checked + .filter-button { background: var(--safelight); color: var(--paper); border-color: var(--safelight); }
+
+  /* ================= GALLERY CARDS ================= */
+  .photo-card{
+    position: relative; overflow: hidden; background: var(--ink-soft);
+    border: none; border-radius: 0; text-decoration: none; color: inherit;
+  }
+  .photo-card img{
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s cubic-bezier(.16,.84,.44,1), filter 0.5s ease;
+    filter: grayscale(35%) contrast(1.02);
+  }
+  .photo-card:hover img{ transform: scale(1.06); filter: grayscale(0%) contrast(1.05); }
+
+  .photo-card .card-overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
+    padding: 1rem 1.1rem;
+    background: linear-gradient(180deg, rgba(20,19,18,0) 45%, rgba(20,19,18,0.92) 100%);
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .photo-card:hover .card-overlay{ opacity: 1; }
+
+  .photo-card .exif-info{ font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.05em; color: var(--brass); margin-bottom: 0.15rem; display:block; }
+  .photo-card .card-title-text{ font-family: 'Bodoni Moda', serif; font-size: 1.15rem; line-height: 1.1; display:block; }
+  .photo-card .category-tag{
+    position:absolute; top: 0.8rem; left: 0.8rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(20,19,18,0.72); border: 1px solid var(--line); padding: 0.25rem 0.55rem;
+  }
+
+  .featured-photo-card{ height: 100%; min-height: 320px; }
+
+  /* ================= ABOUT ================= */
+  .about-photo-frame{ position: relative; }
+  .about-photo-frame img{ width:100%; filter: grayscale(40%); border: 1px solid var(--line); }
+  .about-photo-frame .tag{ position:absolute; bottom:-1px; left:-1px; background: var(--safelight); font-family:'JetBrains Mono', monospace; font-size:0.7rem; letter-spacing:0.08em; padding: 0.4rem 0.8rem; }
+
+  /* ================= CSS-ONLY MODAL (:target) ================= */
+  .photo-modal{
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    align-items: center; justify-content: center;
+    padding: 1.5rem;
+  }
+  .photo-modal:target{ display: flex; }
+  .photo-modal-backdrop{
+    position: absolute; inset: 0; background: rgba(10,9,8,0.86);
+  }
+  .photo-modal-dialog{
+    position: relative; z-index: 1;
+    width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+  }
+  .photo-modal-content{
+    background: var(--ink-soft); border: 1px solid var(--line);
+  }
+  .photo-modal-header{
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom: 1px solid var(--line); padding: 1rem 1.25rem;
+  }
+  .photo-modal-header h5{ margin:0; font-size:1.4rem; }
+  .btn-close-label{
+    color: var(--paper); text-decoration:none; font-size: 1.6rem; line-height: 1;
+    padding: 0 0.25rem;
+  }
+  .btn-close-label:hover{ color: var(--safelight); }
+  .photo-modal img{ width: 100%; display:block; }
+  .photo-modal-body{ padding: 1.25rem; }
+  .photo-modal-body .exif-info{ color: var(--brass); font-size:0.78rem; margin-bottom: 0.5rem; display:block; }
+  .photo-modal-body p:last-child{ color: var(--paper-dim); margin:0; }
+  .photo-modal-footer{ border-top:1px solid var(--line); padding: 1rem 1.25rem; text-align:right; }
+
+  /* ================= FORM ================= */
+  .form-input-custom{
+    background: transparent; border: none; border-bottom: 1px solid var(--line); color: var(--paper);
+    border-radius: 0; padding-left: 0; font-family: 'Work Sans', sans-serif;
+  }
+  .form-input-custom:focus{ background: transparent; color: var(--paper); box-shadow: none; border-bottom-color: var(--safelight); }
+  .form-input-custom::placeholder{ color: var(--paper-dim); }
+  .form-label-custom{ font-family:'JetBrains Mono', monospace; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color: var(--paper-dim); }
+
+  /* ================= FOOTER ================= */
+  footer{ border-top: 1px solid var(--line); padding: 3rem 0 2rem; }
+  .social-icon-link{
+    display:inline-flex; align-items:center; justify-content:center; width: 42px; height:42px;
+    border: 1px solid var(--line); color: var(--paper-dim); text-decoration:none;
+  }
+  .social-icon-link:hover{ color: var(--paper); border-color: var(--paper-dim); }
+
+  @media (max-width: 767.98px){ section{ padding: 4rem 0; } }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<input type="checkbox" id="navToggle" class="nav-toggle-checkbox">
+<nav class="site-navbar">
+  <div class="container nav-container d-flex align-items-center justify-content-between flex-wrap">
+    <a class="navbar-brand" href="#home">SH<span>O</span>TS</a>
+    <label for="navToggle" class="navbar-toggler-label" aria-label="Toggle navigation">
+      <i class="bi bi-list fs-3"></i>
+    </label>
+    <div class="mainNavLinks">
+      <ul>
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li><a class="nav-link" href="#categories">Categories</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero-section" id="home">
+  <span class="corner-accent tc"></span>
+  <span class="corner-accent tr"></span>
+  <span class="corner-accent bl"></span>
+  <span class="corner-accent br"></span>
+  <div class="container pb-5">
+    <div class="row">
+      <div class="col-12 col-lg-9">
+        <p class="eyebrow-label mb-3">Photography Portfolio &mdash; Est. Laguna, PH</p>
+        <h1>SHOTS,<br>clear memories.</h1>
+        <p class="tagline mt-3">Documentary and street work from the barangays of Laguna to the karst islands
+          of Palawan &mdash; fourteen frames, six bodies of work, one way of looking.</p>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          <a href="#gallery" class="btn btn-primary-custom">View the gallery</a>
+          <a href="#about" class="btn btn-outline-custom">About the photographer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="bordered-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-5">
+        <div class="about-photo-frame">
+          <img src="pic ko.jpg" alt="Portrait of the photographer at work">
+          <span class="tag mono">SHOT ON FILM &amp; DIGITAL</span>
+        </div>
+      </div>
+      <div class="col-12 col-lg-7">
+        <p class="eyebrow-label mb-3">About</p>
+        <h2 class="heading-large mb-4">Nanez, behind<br>the camera shots.</h2>
+        <p style="color:var(--paper-dim); max-width:56ch;">
+          I'm a Laguna-based documentary photographer working across street, travel, and
+          long-form community projects. Delivering clear shots and memories is my goal, whether for a client or for the sake of the frame itself.</p>
+        <p style="color:var(--paper-dim); max-width:56ch;">
+          This portfolio is full of my favorite shots from my whole career, and I hope you enjoy looking at them as much as I enjoyed taking them.
+        </p>
+        <div class="row g-4 mt-2">
+          <div class="col-4">
+            <div class="stat-number">08</div>
+            <div class="stat-caption">Years shooting</div>
+          </div>
+          <div class="col-4">
+            <div class="stat-number">120+</div>
+            <div class="stat-caption">Assignments</div>
+          </div>
+          <div class="col-4">
+            <div class="stat-number">14</div>
+            <div class="stat-caption">Exhibits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES (with radio filters) ============ -->
+<section id="categories" class="bordered-section pb-0">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-12">
+        <p class="eyebrow-label mb-3">Categories</p>
+        <h2 class="heading-large">Six ways of looking.</h2>
+      </div>
+    </div>
+
+    <!-- Hidden radio buttons for filtering -->
+    <input type="radio" name="filter" id="filter-all" class="filter-radio" checked>
+    <input type="radio" name="filter" id="filter-landscape" class="filter-radio">
+    <input type="radio" name="filter" id="filter-street" class="filter-radio">
+    <input type="radio" name="filter" id="filter-doc" class="filter-radio">
+    <input type="radio" name="filter" id="filter-arch" class="filter-radio">
+    <input type="radio" name="filter" id="filter-night" class="filter-radio">
+    <!-- Extra categories you used -->
+    <input type="radio" name="filter" id="filter-animal" class="filter-radio">
+    <input type="radio" name="filter" id="filter-scenery" class="filter-radio">
+    <input type="radio" name="filter" id="filter-waves" class="filter-radio">
+
+    <div class="row g-3 g-md-4 mb-5">
+      <div class="col-6 col-md-2">
+        <label for="filter-all" class="filter-button text-center">
+          <i class="bi bi-aperture d-block mb-2 fs-4"></i>All
+        </label>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="filter-landscape" class="filter-button text-center">
+          <i class="bi bi-mountain d-block mb-2 fs-4"></i>Landscape
+        </label>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="filter-street" class="filter-button text-center">
+          <i class="bi bi-signpost-split d-block mb-2 fs-4"></i>Street
+        </label>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="filter-doc" class="filter-button text-center">
+          <i class="bi bi-people d-block mb-2 fs-4"></i>Documentary
+        </label>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="filter-arch" class="filter-button text-center">
+          <i class="bi bi-bank d-block mb-2 fs-4"></i>Architecture
+        </label>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="filter-night" class="filter-button text-center">
+          <i class="bi bi-moon-stars d-block mb-2 fs-4"></i>Night
+        </label>
+      </div>
+      <!-- Extra category buttons (optional) -->
+      <div class="col-6 col-md-2">
+        <label for="filter-animal" class="filter-button text-center">
+          <i class="bi bi-tree d-block mb-2 fs-4"></i>Animal
+        </label>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="filter-scenery" class="filter-button text-center">
+          <i class="bi bi-image d-block mb-2 fs-4"></i>Scenery
+        </label>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="filter-waves" class="filter-button text-center">
+          <i class="bi bi-water d-block mb-2 fs-4"></i>Waves
+        </label>
+      </div>
+    </div>
+    <p class="small" style="color:var(--paper-dim);">Tapping a category shows only photos from that series – click an image to open it in full size.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="pt-0">
+  <div class="container gallery-container">
+
+    <!-- Asymmetric featured pair -->
+    <div class="row g-3 g-md-4 mb-3 mb-md-4">
+      <div class="col-12 col-lg-7 gallery-item" data-cat="street">
+        <a href="#street-kyoto" class="photo-card featured-photo-card d-block">
+          <img src="street.avif" alt="Kyoto, lightful street">
+          <span class="category-tag">Street</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/2.8 &middot; 1/500s &middot; ISO 400 &middot; 35mm</span>
+            <span class="card-title-text">Kyoto, lightful street</span>
+          </span>
+        </a>
+      </div>
+      
+      <div class="col-12 col-lg-5 gallery-item" data-cat="landscape">
+        <a href="#banaue-terraces" class="photo-card featured-photo-card d-block">
+          <img src="riceTerraces.jpg" alt="Rice terraces in Banaue">
+          <span class="category-tag">Travel</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/9 &middot; 1/160s &middot; ISO 100 &middot; 24mm</span>
+            <span class="card-title-text">Rice Terraces, Banaue</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main responsive grid -->
+    <div class="row g-3 g-md-4">
+      <!-- 1. Landscape - Batanes -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="landscape">
+        <a href="#landscape-batanes" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1018/700/700" class="card-img-top" alt="Ridge line in Batanes"></div>
+          <span class="category-tag">Landscape</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/8 &middot; 1/125s &middot; ISO 100 &middot; 50mm</span>
+            <span class="card-title-text">Ridge Line, Batanes</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 2. Landscape - Sagada -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="landscape">
+        <a href="#landscape-sagada" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1015/700/700" class="card-img-top" alt="River valley in Sagada"></div>
+          <span class="category-tag">Landscape</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/10 &middot; 1/200s &middot; ISO 100 &middot; 24mm</span>
+            <span class="card-title-text">River Valley, Sagada</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 3. Street - Paris -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="street">
+        <a href="#street-paris" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="Saint-Michel-Paris.jpg" class="card-img-top" alt="Morning street in Paris"></div>
+          <span class="category-tag">Street</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/2.0 &middot; 1/320s &middot; ISO 800 &middot; 35mm</span>
+            <span class="card-title-text">Morning street in Paris</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 4. Documentary - Strawberry -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="documentary">
+        <a href="#doc-strawberry" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1080/700/700" class="card-img-top" alt="Strawberry at Morning, Batangas"></div>
+          <span class="category-tag">Documentary</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/4 &middot; 1/400s &middot; ISO 640 &middot; 85mm</span>
+            <span class="card-title-text">Strawberry at Morning, Batangas</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 5. Scenery - Cliff -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="scenery">
+        <a href="#doc-cliff" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1050/700/700" class="card-img-top" alt="Awesome Cliff Side Shot"></div>
+          <span class="category-tag">Scenery</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/2.8 &middot; 1/250s &middot; ISO 400 &middot; 90mm macro</span>
+            <span class="card-title-text">Awesome Cliff Side Shot</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 6. Scenery - Waterfall -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="scenery">
+        <a href="#arch-waterfall" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1035/700/700" class="card-img-top" alt="Huge Cool WaterFall"></div>
+          <span class="category-tag">Scenery</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/11 &middot; 1/160s &middot; ISO 100 &middot; 24mm</span>
+            <span class="card-title-text">Huge Cool WaterFall</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 7. Animal - Eagle -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="animal">
+        <a href="#arch-eagle" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1024/700/700" class="card-img-top" alt="Eagle of Vigan"></div>
+          <span class="category-tag">Animal</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/8 &middot; 1/500s &middot; ISO 100 &middot; 50mm</span>
+            <span class="card-title-text">Eagle of Vigan</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 8. Night - Coffee -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="night">
+        <a href="#night-coffee" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1060/700/700" class="card-img-top" alt="Best Coffee, Quiapo"></div>
+          <span class="category-tag">Night</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/1.8 &middot; 1/60s &middot; ISO 1600 &middot; 35mm</span>
+            <span class="card-title-text">Best Coffee, Quiapo</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 9. Scenery - Waters -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="scenery">
+        <a href="#night-waters" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1053/700/700" class="card-img-top" alt="The Waters, Batangas Port"></div>
+          <span class="category-tag">Scenery</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/13 &middot; 8s &middot; ISO 100 &middot; 24mm, tripod</span>
+            <span class="card-title-text">The Waters, Batangas Port</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 10. Waves - Boracay -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="waves">
+        <a href="#street-boracay" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="https://picsum.photos/id/1041/700/700" class="card-img-top" alt="Cool Water, Boracay"></div>
+          <span class="category-tag">Waves</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/3.5 &middot; 1/250s &middot; ISO 500 &middot; 35mm</span>
+            <span class="card-title-text">Cool Water, Boracay</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 11. Animal - Monkey -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="animal">
+        <a href="#landscape-monkey" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="Monkey-Selfie.webp" class="card-img-top" alt="Cool Monkey"></div>
+          <span class="category-tag">Animal</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/9 &middot; 1/200s &middot; ISO 100 &middot; 35mm</span>
+            <span class="card-title-text">Cool Monkey</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 12. Animal - Crow -->
+      <div class="col-6 col-md-4 col-xl-3 gallery-item" data-cat="animal">
+        <a href="#doc-crow" class="card photo-card d-block text-decoration-none">
+          <div class="ratio ratio-4x3"><img src="ravens-v-crows-1867820935.webp" class="card-img-top" alt="Crow flying in Banay-banay"></div>
+          <span class="category-tag">Animal</span>
+          <span class="card-overlay">
+            <span class="exif-info">f/4 &middot; 1/500s &middot; ISO 200 &middot; 85mm</span>
+            <span class="card-title-text">Crow flying in Banay‑Banay</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="#gallery" class="btn btn-outline-custom">
+        <i class="bi bi-arrow-down me-1"></i> Load more frames
+      </a>
+    </div>
+  </div> <!-- end gallery-container -->
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="bordered-section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-12 col-lg-5">
+        <p class="eyebrow-label mb-3">Contact</p>
+        <h2 class="heading-large mb-4">Book a<br>shoot.</h2>
+        <p style="color:var(--paper-dim); max-width:44ch;">Available for editorial assignments, exhibits, and
+          documentary commissions across Luzon.</p>
+        <ul class="list-unstyled mt-4" style="color:var(--paper-dim);">
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i>hello@shotstudio.ph</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i>09776524271</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>Cabuyao, Laguna, Philippines</li>
+        </ul>
+        <div class="d-flex gap-2 mt-4">
+          <a href="#" class="social-icon-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon-link"><i class="bi bi-behance"></i></a>
+          <a href="#" class="social-icon-link"><i class="bi bi-envelope"></i></a>
+        </div>
+      </div>
+      <div class="col-12 col-lg-7">
+        <form>
+          <div class="row g-4">
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom mb-1">Name</label>
+              <input type="text" class="form-control form-input-custom" placeholder="">
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label-custom mb-1">Email</label>
+              <input type="email" class="form-control form-input-custom" placeholder="">
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom mb-1">Project type</label>
+              <select class="form-select form-input-custom">
+                <option>Editorial assignment</option>
+                <option>Exhibit / print sale</option>
+                <option>Documentary commission</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label-custom mb-1">Message</label>
+              <textarea class="form-control form-input-custom" rows="4" placeholder="Tell me about the shoot..."></textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary-custom">Send message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <div class="mono" style="color:var(--paper-dim); font-size:0.75rem;">
+      &copy; 2026 SHOTS Photography Studio. All rights are reserved. 
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+
+<div class="photo-modal" id="street-kyoto">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Kyoto, lightful street</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="street.avif" alt="Kyoto, lightful street">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/2.8 &middot; 1/500s &middot; ISO 400 &middot; 35mm</p>
+        <p>A quiet alley in Kyoto illuminated by the soft evening light.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="banaue-terraces">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Rice Terraces, Banaue</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <!-- FIXED: now uses your own image -->
+      <img src="riceTerraces.jpg" alt="Rice terraces">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/9 &middot; 1/160s &middot; ISO 100 &middot; 24mm</p>
+        <p>Layered terraces catch the last light before the mist rolls in.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="landscape-batanes">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Ridge Line, Batanes</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1018/1200/1500" alt="Ridge line">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/8 &middot; 1/125s &middot; ISO 100 &middot; 50mm</p>
+        <p>Rolling hills above Basco just after sunrise.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="landscape-sagada">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">River Valley, Sagada</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1015/1200/1500" alt="River valley">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/10 &middot; 1/200s &middot; ISO 100 &middot; 24mm</p>
+        <p>A limestone valley carved by the Chico river.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="street-paris">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Morning street in Paris</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="Saint-Michel-Paris.jpg" alt="Morning street in Paris">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/2.0 &middot; 1/320s &middot; ISO 800 &middot; 35mm</p>
+        <p>Early morning light on a quiet Parisian boulevard.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="doc-strawberry">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Strawberry at Morning, Batangas</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1080/1200/1500" alt="Strawberry">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/4 &middot; 1/400s &middot; ISO 640 &middot; 85mm</p>
+        <p>Fresh strawberries caught in the morning light.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="doc-cliff">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Awesome Cliff Side Shot</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1050/1200/1500" alt="Cliff side">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/2.8 &middot; 1/250s &middot; ISO 400 &middot; 90mm macro</p>
+        <p>Dramatic cliff face with a hint of sea spray.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="arch-waterfall">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Huge Cool WaterFall</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1035/1200/1500" alt="Waterfall">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/11 &middot; 1/160s &middot; ISO 100 &middot; 24mm</p>
+        <p>Powerful waterfall surrounded by lush greenery.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="arch-eagle">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Eagle of Vigan</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1024/1200/1500" alt="Eagle">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/8 &middot; 1/500s &middot; ISO 100 &middot; 50mm</p>
+        <p>Majestic eagle perched on a colonial-era roof.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="night-coffee">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Best Coffee, Quiapo</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1060/1200/1500" alt="Coffee night">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/1.8 &middot; 1/60s &middot; ISO 1600 &middot; 35mm</p>
+        <p>Warm glow from a coffee stall in the evening market.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="night-waters">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">The Waters, Batangas Port</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1053/1200/1500" alt="Waters">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/13 &middot; 8s &middot; ISO 100 &middot; 24mm, tripod</p>
+        <p>Long exposure of calm waters and distant lights.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="street-boracay">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Cool Water, Boracay</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="https://picsum.photos/id/1041/1200/1500" alt="Boracay">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/3.5 &middot; 1/250s &middot; ISO 500 &middot; 35mm</p>
+        <p>Crystal‑clear waves lapping the white sand shore.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="landscape-monkey">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Cool Monkey</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="Monkey-Selfie.webp" alt="Cool Monkey">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/9 &middot; 1/200s &middot; ISO 100 &middot; 35mm</p>
+        <p>Curious macaque caught in a candid moment.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="photo-modal" id="doc-crow">
+  <a href="#" class="photo-modal-backdrop" aria-label="Close"></a>
+  <div class="photo-modal-dialog">
+    <div class="photo-modal-content">
+      <div class="photo-modal-header">
+        <h5 class="display-font">Crow flying in Banay‑Banay</h5>
+        <a href="#" class="btn-close-label" aria-label="Close">&times;</a>
+      </div>
+      <img src="ravens-v-crows-1867820935.webp" alt="Crow flying">
+      <div class="photo-modal-body">
+        <p class="exif-info mono">f/4 &middot; 1/500s &middot; ISO 200 &middot; 85mm</p>
+        <p>A crow soaring over the rural landscape at golden hour.</p>
+      </div>
+      <div class="photo-modal-footer">
+        <a href="#" class="btn btn-outline-custom">Close</a>
+      </div>
+    </div> I saw
+  </div>
+</div>
+
+</body>
+</html>
